@@ -1,0 +1,10 @@
+@using MyProject.Core.Pages
+@inherits UmbracoViewPage<StandardPageViewModel>
+
+@{
+    Layout = "~/Views/Layouts/_Root.cshtml";
+}
+
+<h1>@Model.CurrentPage.Title</h1>
+
+@await Component.RenderBlockListAsync(Model.CurrentPage.Blocks)

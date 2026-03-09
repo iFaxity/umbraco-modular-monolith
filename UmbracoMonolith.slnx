@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/modules/" />
+  <Folder Name="/src/modules/Content/">
+    <Project Path="src/modules/Content/Content.Application/Content.Application.csproj" />
+    <Project Path="src/modules/Content/Content.Domain/Content.Domain.csproj" />
+    <Project Path="src/modules/Content/Content.Infrastructure/Content.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/presentation/">
+    <Project Path="src/presentation/UmbracoMonolith.Web/UmbracoMonolith.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/shared/">
+    <Project Path="src/shared/SharedKernel.Abstractions/SharedKernel.Abstractions.csproj" />
+    <Project Path="src/shared/SharedKernel.Application/SharedKernel.Application.csproj" />
+    <Project Path="src/shared/SharedKernel.Domain/SharedKernel.Domain.csproj" />
+    <Project Path="src/shared/SharedKernel.Infrastructure/SharedKernel.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/test/" />
+  <Folder Name="/test/integration/">
+    <Project Path="test/integration/UmbracoMonolith.IntegrationTests/UmbracoMonolith.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/test/unit/">
+    <Project Path="test/unit/Content.UnitTests/Content.UnitTests.csproj" />
+    <Project Path="test/unit/SharedKernel.Domain.UnitTests/SharedKernel.Domain.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/" />
+  <Folder Name="/tools/database/">
+    <Project Path="tools/database/UmbracoMonolith.Migrations/UmbracoMonolith.Migrations.csproj" />
+  </Folder>
+  <Folder Name="/tools/hosting/">
+    <Project Path="tools/hosting/UmbracoMonolith.AppHost/UmbracoMonolith.AppHost.csproj" />
+    <Project Path="tools/hosting/UmbracoMonolith.ServiceDefaults/UmbracoMonolith.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>

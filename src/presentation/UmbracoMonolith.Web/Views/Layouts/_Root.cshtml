@@ -1,0 +1,18 @@
+@inherits UmbracoViewPage<IPageViewModel<IPublishedContent>>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@Model.CurrentPage.GetCultureFromDomains()?.Split('-')?.First()" class="overflow-x-hidden">
+<head>
+    <meta charset="utf-8">
+    <title>MyProject</title>
+</head>
+<body class="antialiased relative font-sans bg-background text-front text-base overflow-x-hidden">
+    <div class="min-h-screen flex flex-col">
+        @RenderBody()
+    </div>
+</body>
+</html>

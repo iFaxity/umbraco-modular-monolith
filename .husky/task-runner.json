@@ -1,0 +1,37 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "csharpier-format",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": [
+        "csharpier",
+        "format",
+        "${staged}"
+      ],
+      "include": [
+        "**/*.cs",
+        "**/*.csproj",
+        "**/*.sln",
+        "**/*.pubxml",
+        "**/*.resx",
+        "**/Directory.Build.props",
+        "**/*.config",
+        "**/appsettings*.json"
+      ]
+    },
+    {
+      "name": "commit-message-linter",
+      "group": "commit-msg",
+      "command": "dotnet",
+      "args": [
+        "husky",
+        "exec",
+        ".husky/scripts/commit-lint.csx",
+        "--args",
+        "${args}"
+      ]
+    }
+  ]
+}

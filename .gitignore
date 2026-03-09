@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Umbraco generated content
+src/presentation/UmbracoMonolith.Web/wwwroot/media/
+src/presentation/UmbracoMonolith.Web/umbraco/Data/
+
+# MCP local secrets
+.env.mcp

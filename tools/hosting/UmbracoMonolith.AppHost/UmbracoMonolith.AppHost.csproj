@@ -1,0 +1,12 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.0.1">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.SqlServer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\presentation\UmbracoMonolith.Web\UmbracoMonolith.Web.csproj" />
+    <ProjectReference Include="..\..\database\UmbracoMonolith.Migrations\UmbracoMonolith.Migrations.csproj" IsAspireProjectResource="false" />
+  </ItemGroup>
+</Project>
