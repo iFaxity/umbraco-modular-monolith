@@ -4,11 +4,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var sqlPassword = builder.AddParameter("sql-password", value: "P@ssw0rd!", secret: true);
 
-var sql = builder
-    .AddSqlServer("sql")
-    .WithPassword(sqlPassword)
-    .WithLifetime(ContainerLifetime.Persistent)
-    .WithDataVolume();
+var sql = builder.AddSqlServer("sql").WithPassword(sqlPassword).WithDataVolume();
 
 var umbracoDb = sql.AddDatabase("umbracoDbDSN", "umbraco");
 
