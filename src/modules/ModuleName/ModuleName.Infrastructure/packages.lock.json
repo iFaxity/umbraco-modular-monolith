@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "SharedKernel.abstractions": {
+        "type": "Project"
+      },
+      "SharedKernel.application": {
+        "type": "Project",
+        "dependencies": {
+          "SharedKernel.Abstractions": "[1.0.0, )",
+          "SharedKernel.Domain": "[1.0.0, )"
+        }
+      },
+      "SharedKernel.domain": {
+        "type": "Project"
+      },
+      "SharedKernel.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "SharedKernel.Application": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}
