@@ -12,6 +12,9 @@
     <Project Path="src/shared/SharedKernel/SharedKernel.csproj" />
   </Folder>
   <Folder Name="/test/" />
+  <Folder Name="/test/architecture/">
+    <Project Path="test/architecture/UmbracoMonolith.ArchitectureTests/UmbracoMonolith.ArchitectureTests.csproj" />
+  </Folder>
   <Folder Name="/test/integration/">
     <Project Path="test/integration/UmbracoMonolith.IntegrationTests/UmbracoMonolith.IntegrationTests.csproj" />
   </Folder>
