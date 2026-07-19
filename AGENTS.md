@@ -9,12 +9,14 @@ Guidance for coding agents operating in this repository.
 
 ## Repository Layout
 - `src/presentation/UmbracoMonolith.Web` - ASP.NET Core + Umbraco host
-- `src/modules/Content/*` - module split into Domain/Application/Infrastructure
-- `src/shared/*` - shared abstractions/domain/application/infrastructure
+- `src/modules/Content/Content.PublicAPI` - public contracts (interfaces, DTOs, domain abstractions)
+- `src/modules/Content/Content` - module implementation (Domain/Application/Infrastructure/Presentation as namespaces)
+- `src/shared/SharedKernel` - shared kernel (Abstractions/Domain/Application/Infrastructure as namespaces)
 - `tools/hosting/*` - Aspire AppHost + service defaults
 - `tools/database/*` - migrations placeholder
 - `test/unit/*` - unit tests
 - `test/integration/*` - integration tests
+- `test/architecture/*` - architecture tests (NetArchTest)
 
 ## Required Tooling
 - .NET SDK `10.0.100` (`global.json`)
@@ -75,10 +77,13 @@ dotnet test test/unit/Content.UnitTests/Content.UnitTests.csproj --list-tests
 ```
 
 ## Architecture and Dependency Guidelines
-- Keep layers: Domain -> Application -> Infrastructure -> Presentation.
+- Keep layers: Domain -> Application -> Infrastructure -> Presentation (namespace-based inside module impl projects).
+- Module layering is enforced by NetArchTest rules in `test/architecture/UmbracoMonolith.ArchitectureTests`.
+- Other modules reference only a module's PublicAPI project; never its impl project.
+- The Web host references module impl projects for DI wiring.
 - Keep registrations in `DependencyInjection` extension classes.
 - Wire modules in `src/presentation/UmbracoMonolith.Web/Program.cs`.
-- Put cross-cutting concerns in `src/shared/*`.
+- Put cross-cutting concerns in `src/shared/SharedKernel`.
 - Avoid circular project references.
 - Prefer existing module/layer patterns over new architectural styles.
 

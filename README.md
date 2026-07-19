@@ -5,11 +5,13 @@ Umbraco 17 modular monolith template on .NET 10, following a Milan Jovanovic sty
 ## Structure
 
 - `src/presentation` - app host layer for Umbraco web runtime.
-- `src/shared` - shared abstractions, domain, application, and infrastructure.
-- `src/modules/Content` - initial business module split by Domain/Application/Infrastructure.
+- `src/shared/SharedKernel` - shared kernel (Abstractions/Domain/Application/Infrastructure as namespaces).
+- `src/modules/Content/Content.PublicAPI` - public contracts (interfaces, DTOs, domain abstractions).
+- `src/modules/Content/Content` - module implementation (Domain/Application/Infrastructure/Presentation as namespaces).
 - `tools/hosting` - Aspire AppHost + ServiceDefaults.
 - `tools/database` - migration project placeholder.
 - `test/unit` and `test/integration` - xUnit tests with AwesomeAssertions.
+- `test/architecture` - architecture tests with NetArchTest.
 
 ## Prerequisites
 
