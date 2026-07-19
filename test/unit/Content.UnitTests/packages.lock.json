@@ -104,14 +104,14 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "content.application": {
+      "content": {
         "type": "Project",
         "dependencies": {
-          "Content.Domain": "[1.0.0, )",
+          "Content.PublicAPI": "[1.0.0, )",
           "SharedKernel": "[1.0.0, )"
         }
       },
-      "content.domain": {
+      "content.publicapi": {
         "type": "Project",
         "dependencies": {
           "SharedKernel": "[1.0.0, )"

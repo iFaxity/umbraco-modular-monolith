@@ -7,7 +7,7 @@
         "resolved": "10.0.3",
         "contentHash": "GEcpTwo7sUoLGGNTqV1FZEuL+tTD9m81NX/mh099dqGNna07/UGZShKQNZRw4hv6nlliSUwYQgSYc7OR99Jufg=="
       },
-      "content.domain": {
+      "content.publicapi": {
         "type": "Project",
         "dependencies": {
           "SharedKernel": "[1.0.0, )"

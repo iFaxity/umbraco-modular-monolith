@@ -2711,25 +2711,16 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "content.application": {
+      "content": {
         "type": "Project",
         "dependencies": {
-          "Content.Domain": "[1.0.0, )",
+          "Content.PublicAPI": "[1.0.0, )",
           "SharedKernel": "[1.0.0, )"
         }
       },
-      "content.domain": {
+      "content.publicapi": {
         "type": "Project",
         "dependencies": {
-          "SharedKernel": "[1.0.0, )"
-        }
-      },
-      "content.infrastructure": {
-        "type": "Project",
-        "dependencies": {
-          "Content.Application": "[1.0.0, )",
-          "Microsoft.Extensions.Configuration.Abstractions": "[10.0.3, )",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.3, )",
           "SharedKernel": "[1.0.0, )"
         }
       },
@@ -2755,7 +2746,7 @@
       "umbracomonolith.web": {
         "type": "Project",
         "dependencies": {
-          "Content.Infrastructure": "[1.0.0, )",
+          "Content": "[1.0.0, )",
           "Microsoft.ICU.ICU4C.Runtime": "[72.1.0.3, )",
           "Our.Umbraco.TheDashboard": "[17.0.0, )",
           "SeoToolkit.Umbraco.MetaFields": "[6.1.2, )",

@@ -12,6 +12,6 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\src\modules\Content\Content.Application\Content.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Content\Content\Content.csproj" />
   </ItemGroup>
 </Project>

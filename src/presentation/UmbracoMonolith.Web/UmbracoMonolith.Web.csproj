@@ -30,7 +30,7 @@
     />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\modules\Content\Content.Infrastructure\Content.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\Content\Content\Content.csproj" />
     <ProjectReference Include="..\..\..\tools\hosting\UmbracoMonolith.ServiceDefaults\UmbracoMonolith.ServiceDefaults.csproj" />
   </ItemGroup>
 </Project>
