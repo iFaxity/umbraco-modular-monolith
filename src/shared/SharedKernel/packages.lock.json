@@ -21,19 +21,6 @@
         "type": "Transitive",
         "resolved": "10.0.3",
         "contentHash": "GEcpTwo7sUoLGGNTqV1FZEuL+tTD9m81NX/mh099dqGNna07/UGZShKQNZRw4hv6nlliSUwYQgSYc7OR99Jufg=="
-      },
-      "sharedkernel.abstractions": {
-        "type": "Project"
-      },
-      "sharedkernel.application": {
-        "type": "Project",
-        "dependencies": {
-          "SharedKernel.Abstractions": "[1.0.0, )",
-          "SharedKernel.Domain": "[1.0.0, )"
-        }
-      },
-      "sharedkernel.domain": {
-        "type": "Project"
       }
     }
   }

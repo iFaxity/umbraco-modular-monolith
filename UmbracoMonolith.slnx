@@ -10,10 +10,7 @@
     <Project Path="src/presentation/UmbracoMonolith.Web/UmbracoMonolith.Web.csproj" />
   </Folder>
   <Folder Name="/src/shared/">
-    <Project Path="src/shared/SharedKernel.Abstractions/SharedKernel.Abstractions.csproj" />
-    <Project Path="src/shared/SharedKernel.Application/SharedKernel.Application.csproj" />
-    <Project Path="src/shared/SharedKernel.Domain/SharedKernel.Domain.csproj" />
-    <Project Path="src/shared/SharedKernel.Infrastructure/SharedKernel.Infrastructure.csproj" />
+    <Project Path="src/shared/SharedKernel/SharedKernel.csproj" />
   </Folder>
   <Folder Name="/test/" />
   <Folder Name="/test/integration/">
