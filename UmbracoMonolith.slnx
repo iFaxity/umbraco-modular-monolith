@@ -17,7 +17,7 @@
   </Folder>
   <Folder Name="/test/unit/">
     <Project Path="test/unit/Content.UnitTests/Content.UnitTests.csproj" />
-    <Project Path="test/unit/SharedKernel.Domain.UnitTests/SharedKernel.Domain.UnitTests.csproj" />
+    <Project Path="test/unit/SharedKernel.UnitTests/SharedKernel.UnitTests.csproj" />
   </Folder>
   <Folder Name="/tools/" />
   <Folder Name="/tools/database/">
