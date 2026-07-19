@@ -6,83 +6,105 @@ namespace UmbracoMonolith.ArchitectureTests;
 
 public class ModuleBoundaryTests
 {
-    private static readonly Assembly ContentAssembly = typeof(Content.AssemblyReference).Assembly;
-    private static readonly Assembly ContentPublicApiAssembly =
-        typeof(Content.PublicAPI.AssemblyReference).Assembly;
     private static readonly Assembly WebAssembly = typeof(Program).Assembly;
 
-    private static readonly string[] ModuleImplNamespaces = ["Content"];
-    private static readonly string[] ModulePublicApiNamespaces = ["Content.PublicAPI"];
+    private static readonly IReadOnlyList<ModuleInfo> Modules = ModuleInfo.Discover();
 
     [Fact]
     public void ModuleImpl_Should_Not_Depend_On_Other_Module_Impl()
     {
-        var result = Types
-            .InAssemblies(new[] { ContentAssembly })
-            .That()
-            .ResideInNamespace("Content")
-            .Should()
-            .NotHaveDependencyOnAny(
-                ModuleImplNamespaces.Where(ns => ns != "Content").Select(ns => ns + ".").ToArray()
-            )
-            .GetResult();
+        foreach (var module in Modules)
+        {
+            var otherImplNamespaces = Modules
+                .Where(m => m.Name != module.Name)
+                .Select(m => m.Name + ".")
+                .ToArray();
 
-        result.IsSuccessful.Should().BeTrue();
+            var result = Types
+                .InAssemblies([module.ImplAssembly])
+                .That()
+                .ResideInNamespace(module.Name)
+                .Should()
+                .NotHaveDependencyOnAny(otherImplNamespaces)
+                .GetResult();
+
+            result
+                .IsSuccessful.Should()
+                .BeTrue($"{module.Name} impl depends on another module's impl");
+        }
     }
 
     [Fact]
     public void ModuleImpl_May_Depend_On_Other_Module_PublicAPI()
     {
-        var result = Types
-            .InAssemblies(new[] { ContentAssembly })
-            .That()
-            .ResideInNamespace("Content")
-            .Should()
-            .NotHaveDependencyOn("Content.PublicAPI")
-            .GetResult();
+        foreach (var module in Modules)
+        {
+            var otherPublicApiNamespaces = Modules
+                .Where(m => m.Name != module.Name)
+                .Select(m => $"{m.Name}.PublicAPI")
+                .ToArray();
 
-        result.IsSuccessful.Should().BeTrue();
+            var result = Types
+                .InAssemblies([module.ImplAssembly])
+                .That()
+                .ResideInNamespace(module.Name)
+                .Should()
+                .NotHaveDependencyOnAny(otherPublicApiNamespaces)
+                .GetResult();
+
+            result
+                .IsSuccessful.Should()
+                .BeTrue($"{module.Name} impl depends on another module's PublicAPI");
+        }
     }
 
     [Fact]
     public void WebHost_May_Reference_Module_Impl()
     {
         var result = Types
-            .InAssemblies(new[] { WebAssembly })
+            .InAssemblies([WebAssembly])
             .That()
             .ResideInNamespace("UmbracoMonolith.Web")
             .Should()
-            .NotHaveDependencyOn("Content")
+            .NotHaveDependencyOnAny(Modules.Select(m => m.Name).ToArray())
             .GetResult();
 
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.Should().BeTrue("Web host does not reference a module impl");
     }
 
     [Fact]
     public void ModuleImpl_Should_Not_Reference_WebHost()
     {
-        var result = Types
-            .InAssemblies(new[] { ContentAssembly })
-            .That()
-            .ResideInNamespace("Content")
-            .Should()
-            .NotHaveDependencyOn("UmbracoMonolith.Web")
-            .GetResult();
+        foreach (var module in Modules)
+        {
+            var result = Types
+                .InAssemblies([module.ImplAssembly])
+                .That()
+                .ResideInNamespace(module.Name)
+                .Should()
+                .NotHaveDependencyOn("UmbracoMonolith.Web")
+                .GetResult();
 
-        result.IsSuccessful.Should().BeTrue();
+            result.IsSuccessful.Should().BeTrue($"{module.Name} impl references the Web host");
+        }
     }
 
     [Fact]
     public void ModuleImpl_Should_Reference_Its_Own_PublicAPI()
     {
-        var result = Types
-            .InAssemblies(new[] { ContentAssembly })
-            .That()
-            .ResideInNamespace("Content")
-            .Should()
-            .HaveDependencyOn("Content.PublicAPI")
-            .GetResult();
+        foreach (var module in Modules)
+        {
+            var result = Types
+                .InAssemblies([module.ImplAssembly])
+                .That()
+                .ResideInNamespace(module.Name)
+                .Should()
+                .HaveDependencyOn($"{module.Name}.PublicAPI")
+                .GetResult();
 
-        result.IsSuccessful.Should().BeTrue();
+            result
+                .IsSuccessful.Should()
+                .BeTrue($"{module.Name} impl does not reference its own PublicAPI");
+        }
     }
 }

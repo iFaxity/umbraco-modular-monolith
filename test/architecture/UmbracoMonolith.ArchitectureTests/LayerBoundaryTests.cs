@@ -8,12 +8,14 @@ public class LayerBoundaryTests
 {
     private static readonly Assembly SharedKernelAssembly =
         typeof(SharedKernel.Application.IResult).Assembly;
-    private static readonly Assembly ContentAssembly = typeof(Content.AssemblyReference).Assembly;
+
+    private static readonly IReadOnlyList<ModuleInfo> Modules = ModuleInfo.Discover();
 
     public static IEnumerable<object[]> ModuleAssemblies()
     {
         yield return [SharedKernelAssembly, "SharedKernel"];
-        yield return [ContentAssembly, "Content"];
+        foreach (var module in Modules)
+            yield return [module.ImplAssembly, module.Name];
     }
 
     [Theory]

@@ -4,7 +4,7 @@
 *.cs       text diff=csharp
 *.cshtml   text diff=html
 *.csx      text diff=csharp
-*.sln      text eol=lf
+*.slnx     text eol=lf
 *.csproj   text eol=lf
 
 ## GITATTRIBUTES FOR WEB PROJECTS
