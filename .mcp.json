@@ -1,17 +1,18 @@
 {
-  "servers": {
+  "mcpServers": {
     "umbraco-mcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["@umbraco-cms/mcp-dev@17.1"],
+      "args": ["@umbraco-cms/mcp-dev@18.0.1"],
       "env": {
         "NODE_TLS_REJECT_UNAUTHORIZED": "0",
         "UMBRACO_CLIENT_ID": "umbraco-back-office-mcp",
-        "UMBRACO_CLIENT_SECRET": "CHANGE_ME",
-        "UMBRACO_BASE_URL": "https://localhost:44370",
-        "UMBRACO_INCLUDE_TOOL_COLLECTIONS": "document,media,document-type,data-type"
+        "UMBRACO_CLIENT_SECRET": "P@ssw0rd!",
+        "UMBRACO_BASE_URL": "https://localhost:5000",
+        "UMBRACO_TOOL_MODES": "content-modeling,members,content,translation,media,system",
+        "UMBRACO_EXCLUDE_TOOL_COLLECTIONS": "culture,member,server,manifest",
+        "UMBRACO_INCLUDE_SLICES": "create,read,update,delete,tree,search,list,references,copy,validate,publish,folders,urls,rename,move,sort"
       }
     }
-  },
-  "inputs": []
+  }
 }
