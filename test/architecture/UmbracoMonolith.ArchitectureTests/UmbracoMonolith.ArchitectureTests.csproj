@@ -15,9 +15,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\src\shared\SharedKernel\SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\UmbracoMonolith.Monads\UmbracoMonolith.Monads.csproj" />
     <ProjectReference Include="..\..\..\src\modules\Content\Content.PublicAPI\Content.PublicAPI.csproj" />
-    <ProjectReference Include="..\..\..\src\modules\Content\Content\Content.csproj" />
     <ProjectReference Include="..\..\..\src\presentation\UmbracoMonolith.Web\UmbracoMonolith.Web.csproj" />
   </ItemGroup>
 </Project>
