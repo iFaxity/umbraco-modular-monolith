@@ -10,10 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Our.Umbraco.TheDashboard" />
-    <PackageReference Include="SeoToolkit.Umbraco.MetaFields" />
-    <PackageReference Include="SeoToolkit.Umbraco.Redirects" />
-    <PackageReference Include="SeoToolkit.Umbraco.RobotsTxt" />
-    <PackageReference Include="SeoToolkit.Umbraco.Sitemap" />
+    <PackageReference Include="SeoToolkit.Umbraco" />
     <PackageReference Include="Umbraco.Cms" />
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
     <PackageReference Include="Umbraco.Cms.Persistence.SqlServer" />
