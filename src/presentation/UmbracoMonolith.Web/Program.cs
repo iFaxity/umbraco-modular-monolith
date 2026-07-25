@@ -1,17 +1,19 @@
-WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
 if (builder.Environment.IsDevelopment())
+{
     builder.Configuration.AddJsonFile(
-        "appsettings.Local.json",
+        path: "appsettings.Local.json",
         optional: true,
         reloadOnChange: true
     );
+}
 
 builder.AddServiceDefaults();
 
-builder.CreateUmbracoBuilder().AddBackOffice().AddWebsite().AddComposers().AddDeliveryApi().Build();
+builder.CreateUmbracoBuilder().AddBackOffice().AddWebsite().AddDeliveryApi().AddComposers().Build();
 
-WebApplication app = builder.Build();
+var app = builder.Build();
 
 await app.BootUmbracoAsync();
 
