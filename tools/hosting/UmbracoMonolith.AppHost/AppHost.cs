@@ -15,8 +15,10 @@ var umbracoDb = sql.AddDatabase("umbracoDbDSN", "umbraco");
 builder
     .AddProject<UmbracoMonolith_Web>("web")
     .WithReference(umbracoDb)
+    .WithHttpsEndpoint(port: 5000, name: "https")
+    .WithExternalHttpEndpoints()
     .WithEnvironment("ConnectionStrings__umbracoDbDSN_ProviderName", "Microsoft.Data.SqlClient")
-    .WaitFor(umbracoDb)
-    .WithExternalHttpEndpoints();
+    .WithEnvironment("Umbraco__CMS__WebRouting__UmbracoApplicationUrl", "https://localhost:5000")
+    .WaitFor(umbracoDb);
 
 builder.Build().Run();
