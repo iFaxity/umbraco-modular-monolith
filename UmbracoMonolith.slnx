@@ -3,13 +3,13 @@
   <Folder Name="/src/modules/" />
   <Folder Name="/src/modules/Content/">
     <Project Path="src/modules/Content/Content.PublicAPI/Content.PublicAPI.csproj" />
-    <Project Path="src/modules/Content/Content/Content.csproj" />
   </Folder>
   <Folder Name="/src/presentation/">
     <Project Path="src/presentation/UmbracoMonolith.Web/UmbracoMonolith.Web.csproj" />
   </Folder>
   <Folder Name="/src/shared/">
     <Project Path="src/shared/SharedKernel/SharedKernel.csproj" />
+    <Project Path="src/shared/UmbracoMonolith.Monads/UmbracoMonolith.Monads.csproj" />
   </Folder>
   <Folder Name="/test/" />
   <Folder Name="/test/architecture/">
@@ -19,8 +19,8 @@
     <Project Path="test/integration/UmbracoMonolith.IntegrationTests/UmbracoMonolith.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/test/unit/">
-    <Project Path="test/unit/Content.UnitTests/Content.UnitTests.csproj" />
-    <Project Path="test/unit/SharedKernel.UnitTests/SharedKernel.UnitTests.csproj" />
+    <Project Path="test/unit/UmbracoMonolith.SharedKernel.UnitTests/UmbracoMonolith.SharedKernel.UnitTests.csproj" />
+    <Project Path="test/unit/UmbracoMonolith.Monads.UnitTests/UmbracoMonolith.Monads.UnitTests.csproj" />
   </Folder>
   <Folder Name="/tools/" />
   <Folder Name="/tools/database/">

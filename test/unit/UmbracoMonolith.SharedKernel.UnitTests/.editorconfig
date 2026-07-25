@@ -1,0 +1,2 @@
+# Allow underscores in method names
+dotnet_diagnostic.CA1707.severity = none
