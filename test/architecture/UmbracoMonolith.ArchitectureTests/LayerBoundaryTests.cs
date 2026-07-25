@@ -1,5 +1,4 @@
 using System.Reflection;
-using AwesomeAssertions;
 using NetArchTest.Rules;
 
 namespace UmbracoMonolith.ArchitectureTests;
@@ -7,15 +6,15 @@ namespace UmbracoMonolith.ArchitectureTests;
 public class LayerBoundaryTests
 {
     private static readonly Assembly SharedKernelAssembly =
-        typeof(SharedKernel.Application.IResult).Assembly;
+        typeof(UmbracoMonolith.Monads.IResult).Assembly;
 
     private static readonly IReadOnlyList<ModuleInfo> Modules = ModuleInfo.Discover();
 
     public static IEnumerable<object[]> ModuleAssemblies()
     {
-        yield return [SharedKernelAssembly, "SharedKernel"];
+        yield return [SharedKernelAssembly, "UmbracoMonolith.SharedKernel"];
         foreach (var module in Modules)
-            yield return [module.ImplAssembly, module.Name];
+            yield return [module.ImplAssembly, module.NamespacePrefix];
     }
 
     [Theory]
@@ -26,7 +25,7 @@ public class LayerBoundaryTests
     )
     {
         var result = Types
-            .InAssemblies(new[] { assembly })
+            .InAssemblies([assembly])
             .That()
             .ResideInNamespace($"{modulePrefix}.Domain")
             .Should()
@@ -48,7 +47,7 @@ public class LayerBoundaryTests
     )
     {
         var result = Types
-            .InAssemblies(new[] { assembly })
+            .InAssemblies([assembly])
             .That()
             .ResideInNamespace($"{modulePrefix}.Application")
             .Should()
@@ -71,7 +70,7 @@ public class LayerBoundaryTests
     )
     {
         var result = Types
-            .InAssemblies(new[] { assembly })
+            .InAssemblies([assembly])
             .That()
             .ResideInNamespace($"{modulePrefix}.Infrastructure")
             .Should()

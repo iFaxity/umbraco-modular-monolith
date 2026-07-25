@@ -1,5 +1,4 @@
 using System.Reflection;
-using AwesomeAssertions;
 using NetArchTest.Rules;
 
 namespace UmbracoMonolith.ArchitectureTests;
@@ -17,13 +16,13 @@ public class ModuleBoundaryTests
         {
             var otherImplNamespaces = Modules
                 .Where(m => m.Name != module.Name)
-                .Select(m => m.Name + ".")
+                .Select(m => m.NamespacePrefix + ".")
                 .ToArray();
 
             var result = Types
                 .InAssemblies([module.ImplAssembly])
                 .That()
-                .ResideInNamespace(module.Name)
+                .ResideInNamespace(module.NamespacePrefix)
                 .Should()
                 .NotHaveDependencyOnAny(otherImplNamespaces)
                 .GetResult();
@@ -41,13 +40,13 @@ public class ModuleBoundaryTests
         {
             var otherPublicApiNamespaces = Modules
                 .Where(m => m.Name != module.Name)
-                .Select(m => $"{m.Name}.PublicAPI")
+                .Select(m => $"{m.NamespacePrefix}.PublicAPI")
                 .ToArray();
 
             var result = Types
                 .InAssemblies([module.ImplAssembly])
                 .That()
-                .ResideInNamespace(module.Name)
+                .ResideInNamespace(module.NamespacePrefix)
                 .Should()
                 .NotHaveDependencyOnAny(otherPublicApiNamespaces)
                 .GetResult();
@@ -80,7 +79,7 @@ public class ModuleBoundaryTests
             var result = Types
                 .InAssemblies([module.ImplAssembly])
                 .That()
-                .ResideInNamespace(module.Name)
+                .ResideInNamespace(module.NamespacePrefix)
                 .Should()
                 .NotHaveDependencyOn("UmbracoMonolith.Web")
                 .GetResult();
@@ -97,9 +96,9 @@ public class ModuleBoundaryTests
             var result = Types
                 .InAssemblies([module.ImplAssembly])
                 .That()
-                .ResideInNamespace(module.Name)
+                .ResideInNamespace(module.NamespacePrefix)
                 .Should()
-                .HaveDependencyOn($"{module.Name}.PublicAPI")
+                .HaveDependencyOn($"{module.NamespacePrefix}.PublicAPI")
                 .GetResult();
 
             result

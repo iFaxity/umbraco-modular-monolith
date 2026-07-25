@@ -4,13 +4,20 @@ namespace UmbracoMonolith.ArchitectureTests;
 
 public class ModuleInfo
 {
+    public string NamespacePrefix { get; }
     public string Name { get; }
     public Assembly ImplAssembly { get; }
     public Assembly? PublicApiAssembly { get; }
 
-    private ModuleInfo(string name, Assembly implAssembly, Assembly? publicApiAssembly)
+    private ModuleInfo(
+        string name,
+        string namespacePrefix,
+        Assembly implAssembly,
+        Assembly? publicApiAssembly
+    )
     {
         Name = name;
+        NamespacePrefix = namespacePrefix;
         ImplAssembly = implAssembly;
         PublicApiAssembly = publicApiAssembly;
     }
@@ -19,6 +26,7 @@ public class ModuleInfo
     {
         var modulesDir = Path.Combine(
             AppContext.BaseDirectory,
+            "..",
             "..",
             "..",
             "..",
@@ -52,6 +60,12 @@ public class ModuleInfo
         if (implAssembly is null)
             return null;
 
-        return new ModuleInfo(name, implAssembly, publicApiAssembly);
+        var namespacePrefix = name switch
+        {
+            "Content" => "UmbracoMonolith.Modules.Content",
+            _ => $"UmbracoMonolith.Modules.{name}",
+        };
+
+        return new ModuleInfo(name, namespacePrefix, implAssembly, publicApiAssembly);
     }
 }
