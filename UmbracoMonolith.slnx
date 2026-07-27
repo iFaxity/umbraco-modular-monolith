@@ -2,7 +2,7 @@
   <Folder Name="/src/" />
   <Folder Name="/src/modules/" />
   <Folder Name="/src/modules/Content/">
-    <Project Path="src/modules/Content/Content.PublicAPI/Content.PublicAPI.csproj" />
+    <Project Path="src/modules/Content/Content/Content.csproj" />
   </Folder>
   <Folder Name="/src/presentation/">
     <Project Path="src/presentation/UmbracoMonolith.Web/UmbracoMonolith.Web.csproj" />

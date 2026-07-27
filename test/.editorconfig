@@ -1,0 +1,4 @@
+# Test projects use the Method_Should_ExpectedBehavior naming convention,
+# which requires underscores. CA1707 is off for the whole test tree.
+[*.cs]
+dotnet_diagnostic.CA1707.severity = none

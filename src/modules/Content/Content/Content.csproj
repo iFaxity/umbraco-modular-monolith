@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>UmbracoMonolith.Modules.Content.PublicAPI</RootNamespace>
+    <RootNamespace>UmbracoMonolith.Modules.Content</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\shared\SharedKernel\SharedKernel.csproj" />

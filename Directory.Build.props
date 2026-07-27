@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- NU1510 fires when security override PackageReferences (below) land on projects where the package isn't a natural transitive. Expected and safe. -->
+    <NoWarn>$(NoWarn);NU1510</NoWarn>
     <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
     <CodeAnalysisTreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'"
       >true</CodeAnalysisTreatWarningsAsErrors
@@ -14,6 +16,20 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <SolutionRootDir>$(MSBuildThisFileDirectory)</SolutionRootDir>
   </PropertyGroup>
+  <!--
+    Security overrides: force patched versions of transitive dependencies that have
+    known high-severity vulnerabilities. PrivateAssets=all keeps them out of consumer
+    dependency graphs; the packages themselves still resolve and win the version battle
+    against vulnerable transitive ranges pulled by Umbraco / ASP.NET Core test packages.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.OpenApi" PrivateAssets="all" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" PrivateAssets="all" />
+    <PackageReference Include="SQLitePCLRaw.core" PrivateAssets="all" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" PrivateAssets="all" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" PrivateAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.Xml" PrivateAssets="all" />
+  </ItemGroup>
   <!-- Automatic attach for Husky Git Hooks -->
   <Target Name="husky" BeforeTargets="Restore;CollectPackageReferences" Condition="'$(HUSKY)' != 0">
     <Exec

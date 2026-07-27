@@ -7,15 +7,15 @@ public class SanityTests
 {
     private static readonly Assembly SharedKernelAssembly =
         typeof(UmbracoMonolith.Monads.IResult).Assembly;
-    private static readonly Assembly ContentPublicApiAssembly =
-        typeof(UmbracoMonolith.Modules.Content.PublicAPI.AssemblyReference).Assembly;
+    private static readonly Assembly ContentAssembly =
+        typeof(UmbracoMonolith.Modules.Content.AssemblyReference).Assembly;
     private static readonly Assembly WebAssembly = typeof(Program).Assembly;
 
     [Fact]
     public void Solution_Should_Not_Have_Circular_References()
     {
         var result = Types
-            .InAssemblies([SharedKernelAssembly, ContentPublicApiAssembly, WebAssembly])
+            .InAssemblies([SharedKernelAssembly, ContentAssembly, WebAssembly])
             .Should()
             .NotHaveDependencyOn("UmbracoMonolith.Web")
             .GetResult();

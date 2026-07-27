@@ -1,4 +1,4 @@
-namespace UmbracoMonolith.Modules.Content.PublicAPI;
+namespace UmbracoMonolith.Modules.Content;
 
 /// <summary>
 /// Marker class for assembly scanning in architecture tests.

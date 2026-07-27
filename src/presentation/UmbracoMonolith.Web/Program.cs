@@ -11,6 +11,10 @@ if (builder.Environment.IsDevelopment())
 
 builder.AddServiceDefaults();
 
+// Forward Umbraco's Serilog logs to the Aspire dashboard via OTLP.
+// Must run before CreateUmbracoBuilder().Build() so the ILoggerSettings
+// is picked up by Umbraco's reloadable logger via ReadFrom.Services.
+builder.AddSerilogOpenTelemetrySink();
 builder.CreateUmbracoBuilder().AddBackOffice().AddWebsite().AddDeliveryApi().AddComposers().Build();
 
 var app = builder.Build();

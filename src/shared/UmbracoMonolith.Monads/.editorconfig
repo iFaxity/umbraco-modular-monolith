@@ -1,2 +1,3 @@
 # Allow namespaces to not match folder
+[*.cs]
 dotnet_style_namespace_match_folder = false

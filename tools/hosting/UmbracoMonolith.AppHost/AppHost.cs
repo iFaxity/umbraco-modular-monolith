@@ -7,7 +7,7 @@ var sqlPassword = builder.AddParameter("sql-password", value: "P@ssw0rd!", secre
 var sql = builder
     .AddSqlServer("sql")
     .WithPassword(sqlPassword)
-    .WithLifetime(ContainerLifetime.Persistent)
+    .WithLifetime(ContainerLifetime.Session)
     .WithDataVolume();
 
 var umbracoDb = sql.AddDatabase("umbracoDbDSN", "umbraco");
